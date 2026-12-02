@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "titulo": "Nitro Race",
+    "descricao": "Acelere por pistas de inspiração retrô. Domine as curvas e encontre seu ritmo.",
+    "tipo": "html_local",
+    "caminho": "jogos/Nitro-race/index.html",
+    "capa": "capas/nitro-interlagos.webp",
+    "integration": "ready",
+    "modes": [
+      "solo"
+    ]
+  },
+  {
+    "id": "2",
+    "titulo": "Fnaf Terminal",
+    "descricao": "Uma noite, muitos segredos. Explore a pizzaria e descubra o que existe além do escritório.",
+    "tipo": "python_terminal",
+    "caminho": "jogos/Fnaf-main/main.py",
+    "capa": "capas/game-2.svg",
+    "integration": "ready",
+    "modes": [
+      "solo"
+    ]
+  },
+  {
+    "id": "3",
+    "titulo": "DOOM-PAC",
+    "descricao": "Labirintos, fantasmas e ação em primeira pessoa. Uma mistura arcade para jogar solo ou em dupla.",
+    "tipo": "python_gui",
+    "caminho": "jogos/jooj/DOOM-PAC.py",
+    "capa": "capas/game-3.svg",
+    "integration": "ready",
+    "modes": [
+      "solo",
+      "coop"
+    ]
+  },
+  {
+    "id": "4",
+    "titulo": "Space Invaders Coop",
+    "descricao": "Defenda seu espaço em um arcade cooperativo com skins, música e ondas de invasores.",
+    "tipo": "python_gui",
+    "caminho": "jogos/jooj/space_invaders_coop_v3.py",
+    "capa": "capas/game-4.svg",
+    "integration": "ready",
+    "modes": [
+      "solo",
+      "coop"
+    ]
+  },
+  {
+    "id": "5",
+    "titulo": "Fnaf PWA",
+    "descricao": "Entre na pizzaria pelo navegador. Uma experiência de suspense em sua versão web.",
+    "tipo": "web",
+    "url": "https://mateusbsenai.github.io/FNAF-PWA/",
+    "capa": "capas/game-5.svg",
+    "integration": "external",
+    "modes": []
+  }
+]

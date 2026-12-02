@@ -1,0 +1,56 @@
+{
+    "solo": [
+        {
+            "name": "MARCO",
+            "score": 3220,
+            "round": 1
+        },
+        {
+            "name": "OHANA",
+            "score": 2920,
+            "round": 1
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        }
+    ],
+    "coop": [
+        {
+            "name": "GREIS & SAMPAIO",
+            "score": 14120,
+            "round": 3
+        },
+        {
+            "name": "OHANA & DALBEM",
+            "score": 6590,
+            "round": 2
+        },
+        {
+            "name": "OHANA & RAISSA",
+            "score": 5970,
+            "round": 1
+        },
+        {
+            "name": "OHANA & DALBEM",
+            "score": 2500,
+            "round": 1
+        },
+        {
+            "name": "MARIA & NATAN",
+            "score": 1290,
+            "round": 1
+        }
+    ]
+}

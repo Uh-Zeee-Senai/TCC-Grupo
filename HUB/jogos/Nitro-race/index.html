@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <!-- Metadados do documento -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel='stylesheet' type="text/css" href="./css/main.css">
+  <title>Nitro Race</title>
+</head>
+<!-- Corpo do jogo -->
+<body translate="no">
+  <div class="container">
+    <ul id="info">
+      <button id="pauseBtn" class="interfaceBtn pause hidden" name="p"></button>
+      <li id="fps"></li>
+      <button id="fullScreenBtn" class="interfaceBtn" name="fullscreenbtn">
+        <img class="img100" src="images/sprites/other/fullscreen.png">
+      </button>
+      <span id="mute" class="mute hidden"></span>
+      <!-- <li id="line1"></li>
+      <li id="line2"></li>
+      <li id="line3"></li>
+      <li id="line4"></li>
+      <li id="line5"></li>
+      <li id="line6"></li> -->
+    </ul>
+<!-- Controles de toque para dispositivos móveis -->
+    <div id="touchControls">
+      <div class="leftControls">
+        <button class="controlButtons" type="button" name="arrowup">U</button>
+        <button class="controlButtons" type="button" name="arrowdown">D</button>
+      </div>
+      <div class="rightControls">
+        <button class="controlButtons" type="button" name="enter">OK</button>
+        <button class="controlButtons" type="button" name="arrowleft">L</button>
+        <button class="controlButtons" type="button" name="arrowright">R</button>
+      </div>
+    </div>
+    
+    <div id="track-grid" class="race-panel grid-card">
+      <label for="track-choice">Circuito</label>
+      <select id="track-choice"><option value="brasil">Interlagos</option><option value="monaco">Monte Carlo</option><option value="canada">Montreal</option></select>
+      <small id="track-best">Três voltas · cinco adversários</small>
+      <button id="grid-start" type="button">Largar →</button>
+    </div>
+    <section id="race-result" class="race-panel podium" hidden tabindex="-1" aria-live="polite">
+      <small id="finish-track"></small><h1 id="finish-place"></h1><p id="finish-stats"></p>
+      <p id="result-status"></p><button id="retry-save" hidden>Tentar salvar novamente</button>
+      <button id="race-again">Voltar ao grid</button>
+    </section>
+    <canvas id="gameCanvas" width="640" height="360"></canvas>
+  </div>
+<!-- Música de fundo do jogo -->
+
+  <audio id='music'>
+    <source src="music/topgear-title.mp3">
+  </audio>
+
+  <script src="/_hub/browser-bridge.js" defer></script>
+  <script src="./js/stats.js"></script>
+  <script src="./js/orbit-settings.js" defer></script>
+  <script type="module" src="./js/main.js"></script>
+
+</body>
+
+</html>

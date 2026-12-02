@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "titulo": "Nitro Race",
+    "descricao": "Jogo de corrida no html, css e js.",
+    "tipo": "html_local",
+    "caminho": "jogos/Nitro-race/index.html",
+    "capa": "capas/Placerolder.png"
+  },
+  {
+    "id": "2",
+    "titulo": "Fnaf Terminal",
+    "descricao": "Jogo de Fnaf estilo RPG no terminal, feito em Python.",
+    "tipo": "python_terminal",
+    "caminho": "jogos/Fnaf-main/main.py",
+    "capa": "capas/Placerolder.png"
+  },
+  {
+    "id": "3",
+    "titulo": "DOOM-PAC",
+    "descricao": "Oque acontece quando você mistura DOOM, PAC-MAN e DUAL VOID? Descubra neste jogo de tiro em primeira pessoa com labirintos e monstros.",
+    "tipo": "python_gui",
+    "caminho": "jogos/jooj/DOOM-PAC.py",
+    "capa": "capas/Placerolder.png"
+  },
+  {
+    "id": "4",
+    "titulo": "space_invaders_coop_v3",
+    "descricao": "Oque acontece quando mistura, undertale, space invaders e NDS? Descubra neste jogo estilo arcade com cooperação de 2 jogadores.",
+    "tipo": "python_gui",
+    "caminho": "jogos/jooj/space_invaders_coop_v3.py",
+    "capa": "capas/Placerolder.png"
+  },
+  {
+    "id": "5",
+    "titulo": "Fnaf PWA",
+    "descricao": "Jogo de Fnaf no navegador feito em html, css e js.",
+    "tipo": "web",
+    "url": "https://mateusbsenai.github.io/FNAF-PWA/",
+    "capa": "capas/Placerolder.png"
+  }
+]

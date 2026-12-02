@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- A ponte pywebview gera funções JavaScript dinamicamente. Nenhum script remoto ou inline é permitido. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self'; img-src 'self' data: https://media.rawg.io https://upload.wikimedia.org; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ORBIT • Game Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="arcade.css">
+  <script src="browser-bridge.js" defer></script>
+  <script src="abertura.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <dialog id="abertura" aria-label="Abertura do launcher">
+    <video id="abertura-video" muted playsinline preload="none" aria-label="Animação de abertura MID Launcher"></video>
+    <div class="abertura-acoes">
+      <button type="button" id="abertura-som" aria-pressed="false">Ativar som</button>
+      <button type="button" id="abertura-pular" autofocus>Pular abertura <kbd>Esc</kbd></button>
+    </div>
+  </dialog>
+  <button id="nav-shade" class="nav-shade" aria-label="Fechar navegação" hidden></button>
+  <aside class="sidebar" id="side-nav">
+    <a class="brand" href="#home" aria-label="Orbit, início"><span class="brand-symbol" aria-hidden="true"></span><span>ORBIT<small>GAME HUB</small></span></a>
+    <div class="nav-caption">JOGAR</div>
+    <nav aria-label="Navegação principal">
+      <button class="nav active" data-page="home"><span>⌂</span> Salão de jogos</button>
+      <button class="nav" data-page="library"><span>▦</span> Biblioteca <b id="library-count">0</b></button>
+      <button class="nav" data-page="recent"><span>◷</span> Recentes</button>
+      <button class="nav" data-page="rankings"><span>♜</span> Rankings</button>
+    </nav>
+    <div class="nav-caption">FERRAMENTAS</div>
+    <nav aria-label="Ferramentas">
+      <button class="nav" data-page="assistant"><span>✧</span> Assistente</button>
+      <button class="nav" data-page="manage"><span>⚙</span> Administração</button>
+      <button class="nav" data-page="analytics"><span>▥</span> Painel e usuários</button>
+      <button class="nav" data-page="integrations"><span>⌘</span> APIs e capas</button>
+      <button class="nav" data-page="settings"><span>♫</span> Áudio e tela</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="local-status"><span></span> Biblioteca local</div><button class="profile" id="account-button"><span class="avatar">O</span><span id="account-label">Área do administrador<small>Acesso protegido</small></span><span>↗</span></button></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar">
+      <button class="icon-button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="side-nav" aria-label="Abrir navegação">☰</button>
+      <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Buscar na biblioteca" aria-label="Pesquisar jogos"><kbd>/</kbd></div>
+
+      <button class="outline" id="music-toggle" aria-pressed="false">♫ Música: desligada</button>
+      <button class="icon-button" id="fullscreen" aria-label="Alternar tela cheia" title="Tela cheia · F11">⛶</button>
+      <button class="outline" id="account-create">Criar conta</button>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="preview-banner" class="banner" hidden>Prévia visual no navegador. Para jogar, cadastrar contas e salvar dados, abra pelo launcher Python.</div>
+      <div class="page-heading"><div><div class="eyebrow" id="page-eyebrow">ORBIT ARCADE</div><h1 id="page-title">Salão de jogos</h1><p id="page-subtitle">Escolha um jogo e entre com seu nickname.</p></div><span class="small-chip" id="total-chip">Carregando biblioteca</span></div>
+      <section id="home-panel">
+        <div class="showcase">
+          <article class="marquee" id="feature-marquee">
+            <img id="featured-art" alt="" fetchpriority="high" class="marquee-image">
+            <div class="marquee-copy">
+              <span class="feature-category" id="feature-category"></span>
+              <h2 id="feature-name">Nitro Race</h2>
+              <p id="feature-description"></p>
+              <div class="hero-actions"><button class="primary" id="hero-play">▶ &nbsp; Jogar</button><button class="glass" id="hero-ranking">Ver ranking</button></div>
+            </div>
+          </article>
+          <div class="game-selector"><h2>Seleção de jogos</h2><div id="feature-picks" aria-label="Escolher destaque"></div></div>
+        </div>
+        <div class="section-title"><h2>Jogados recentemente</h2><button class="text-button" id="see-recent">Ver todos →</button></div>
+        <div id="recent-list" class="recent-list"></div>
+      </section>
+      <section id="overview-panel"><div class="metric-grid" id="overview-metrics"></div><div class="dashboard-grid"><div class="panel"><h2>Mais jogados</h2><p class="footnote">Jogos mais abertos nos últimos 30 dias</p><div id="popular-games"></div></div><div class="panel"><h2>Jogadores mais ativos</h2><p class="footnote">Mais tempo de jogo nos últimos 30 dias</p><div id="active-players"></div></div></div></section>
+      <section id="catalog-panel">
+        <div class="section-title"><h2 id="catalog-title">Explore sua biblioteca <span id="catalog-count"></span></h2><select id="sort" aria-label="Ordenar jogos"><option value="title">Nome: A → Z</option><option value="recent">Mais recentes</option><option value="played">Mais jogados</option></select></div>
+        <div class="filters"><div id="category-filters" class="filter-chips"></div><select id="type-filter" aria-label="Filtrar plataforma"><option value="all">Todas as plataformas</option><option value="python_gui">Python / Pygame</option><option value="python_terminal">Terminal</option><option value="html_local">HTML local</option><option value="web">Online</option></select></div>
+        <div id="game-grid" class="game-grid" aria-live="polite"></div>
+      </section>
+      <section id="rankings-panel" hidden><div class="panel"><div class="section-title"><div><h2>Classificação</h2><p>Seu melhor resultado, seu lugar no ranking.</p></div><span class="small-chip">TOP 100</span></div><div class="ranking-controls"><label>Jogo<select id="ranking-game"></select></label><label>Modo<select id="ranking-mode"><option value="solo">Solo</option><option value="coop">Cooperativo</option></select></label></div><div class="notice" id="integration-note"></div><div id="ranking-results" aria-live="polite"></div></div></section>
+      <section id="assistant-panel" hidden><div class="assistant-layout"><div class="panel assistant-chat"><div class="assistant-header"><span class="assistant-orb">✧</span><div><h2>Conheça o Orbit</h2><p>Uma ajuda para a sua próxima partida.</p></div><span class="small-chip" id="assistant-status">CONFIGURAÇÃO PENDENTE</span></div><div id="chat-messages" class="chat-messages" aria-live="polite"><div class="chat-message assistant">Olá! Posso apresentar os jogos da biblioteca e explicar como usar o hub. O que vamos jogar hoje?</div></div><div class="suggestions"><button data-prompt="Quais jogos cooperativos há na biblioteca?">Quero jogar em dupla</button><button data-prompt="Como funcionam o login e os rankings no hub?">Como funciona o ranking?</button></div><form id="chat-form"><label class="sr-only" for="chat-input">Mensagem ao assistente</label><input id="chat-input" placeholder="Pergunte ao Orbit…" maxlength="1200" required><button class="primary" type="submit">Enviar ↗</button></form><p class="footnote">Sua pergunta e o catálogo são enviados à OpenAI. O assistente não altera o sistema. Não envie senhas.</p></div><div class="panel assistant-info"><div class="eyebrow">UM GUIA PARA O SEU HUB</div><h2>Mais jogo.<br>Menos dúvida.</h2><p>Descubra o que jogar, encontre uma nova categoria e entenda sua biblioteca.</p><hr><h3>Configuração</h3><p>A chave é configurada no ambiente do launcher, fora da interface. Consulte o README do projeto.</p><h3>Privacidade</h3><p>Senhas e tokens de partida não são enviados ao assistente. As mensagens não são gravadas pelo hub.</p></div></div></section>
+      <section id="manage-panel" hidden><div class="panel"><div class="section-title"><div><h2>Sua biblioteca, organizada.</h2><p id="manage-description">Entre como administrador para gerenciar jogos.</p></div><button class="primary" id="add-game">+ Cadastrar jogo</button></div><div id="manage-content"></div></div><div class="panel audit-panel"><h2>Atividade administrativa</h2><div id="audit-content"></div></div></section>
+      <section id="analytics-panel" hidden><div class="section-title"><h2>Visão da instalação</h2><label class="inline-label">Período<select id="admin-period"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select></label></div><div id="admin-locked" class="notice">Entre como administrador para consultar este painel.</div><div id="admin-data" hidden><div id="admin-metrics" class="metric-grid"></div><div class="panel"><h2>Horas por dia</h2><p class="footnote">Horário de Brasília · tempo com o jogo aberto, incluindo pausas</p><div id="hours-chart"></div></div><div class="dashboard-grid"><div class="panel"><h2>Jogos mais jogados</h2><div id="admin-popular"></div></div><div class="panel"><h2>Jogadores mais ativos</h2><div id="admin-active"></div></div></div><div class="panel spaced-panel"><div class="section-title"><h2>Todos os usuários</h2><input id="user-search" type="search" placeholder="Filtrar nickname" aria-label="Filtrar usuários"></div><div id="admin-users" class="table-scroll"></div><p class="footnote">Desativar preserva o histórico e impede novos logins. A senha nunca é exibida.</p></div><div class="panel spaced-panel"><h2>Últimas partidas do período</h2><div id="admin-history" class="table-scroll"></div></div></div></section>
+      <section id="integrations-panel" hidden><div class="panel"><h2>Mais informação. Sua escolha.</h2><p class="footnote">RAWG pesquisa jogos e imagens; Wikimedia Commons pesquisa imagens com licença identificada. As APIs não baixam nem instalam jogos. Só o administrador pode buscar e aplicar capas.</p><div id="api-status" class="notice"></div><form id="external-form" class="integration-form"><label>Provedor<select id="external-provider"><option value="commons">Wikimedia Commons · imagens</option><option value="rawg">RAWG · catálogo de jogos</option></select></label><label>Pesquisa<input id="external-query" minlength="2" maxlength="100" placeholder="Ex.: arcade, space, racing" required></label><label>Aplicar capa no jogo<select id="external-game"></select></label><button class="primary" type="submit">Pesquisar</button></form><p id="external-error" class="form-error" role="alert"></p><div id="external-results" class="external-grid"></div><p class="footnote">A busca é enviada ao provedor escolhido. Imagens externas exigem internet; a capa original é a alternativa em caso de falha. Confira se a imagem corresponde ao seu jogo e consulte os créditos antes de usar. Resultados ficam em cache por 24 horas.</p></div></section>
+      <section id="settings-panel" hidden><div class="dashboard-grid"><div class="panel"><h2>O som da sua órbita</h2><label class="check-label"><input type="checkbox" id="music-enabled"> Música de fundo do launcher</label><label>Trilha<select id="music-track"><option value="orbit">Orbit · ambiente</option><option value="circuit">Circuit · eletrônico leve</option></select></label><label>Volume do launcher <output id="launcher-volume-label">20%</output><input type="range" id="launcher-volume" min="0" max="100" value="20"></label><label>Volume de música nos jogos locais <output id="game-volume-label">35%</output><input type="range" id="game-volume" min="0" max="100" value="35"></label><p id="audio-status" class="footnote" role="status">A música começa após sua interação.</p><p class="footnote">A trilha do launcher pausa durante partidas. O volume dos jogos vale para a próxima abertura e não altera os efeitos sonoros. O jogo online externo controla seu próprio áudio.</p></div><div class="panel"><h2>Uma tela do seu jeito</h2><button class="outline" id="settings-fullscreen">Alternar tela cheia / janela</button><p class="footnote">F11 alterna a tela do launcher. Esc sai da tela cheia. Em janela, redimensione pelas bordas. Os jogos Pygame já possuem F11; o terminal também recebeu esse atalho.</p><hr><h3>Computador compartilhado</h3><p class="footnote">Uma partida por vez. Cada jogador usa o próprio nickname e senha. Progresso e recordes pertencem à conta, e a sessão termina ao fechar o jogo. Nenhuma senha é salva neste navegador.</p><h3>Trilhas originais</h3><p class="footnote">Orbit, Circuit e Suspense são composições sintetizadas locais do projeto, sem samples externos. Os jogos que já tinham músicas preservam suas trilhas.</p></div></div></section>
+      <audio id="launcher-audio" loop preload="none"></audio>
+      <footer><span>ORBIT <b>•</b> FEITO PARA JOGAR</span><span id="footer-status" role="status">Conectando ao launcher…</span></footer>
+    </main>
+  </div>
+  <dialog id="auth-dialog"><form id="auth-form"><button type="button" class="close-dialog" aria-label="Fechar">×</button><div class="dialog-icon">◈</div><div class="eyebrow" id="auth-eyebrow">IDENTIDADE DO JOGADOR</div><h2 id="auth-title">Entre na partida.</h2><p id="auth-description"></p><label>Nickname<input id="nickname" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_\-]{3,24}" required placeholder="Seu nome no ranking"></label><label>Senha<input id="password" type="password" autocomplete="current-password" minlength="4" maxlength="128" required placeholder="Sua senha"></label><p class="form-error" id="auth-error" role="alert"></p><button class="primary wide" id="auth-submit" type="submit">Entrar e jogar →</button><button type="button" class="text-button wide" id="switch-auth">Ainda não tem conta? Cadastre seu nickname</button><p class="footnote" id="auth-footnote">O mesmo nickname serve para todos os jogos. Ao fechar a partida, a sessão é encerrada.</p></form></dialog>
+  <dialog id="edit-dialog"><form id="edit-form"><button type="button" class="close-dialog" aria-label="Fechar">×</button><div class="eyebrow">ADMINISTRAÇÃO</div><h2 id="edit-title">Cadastrar jogo</h2><p>Os arquivos precisam estar na pasta do hub.</p><input id="game-id" type="hidden"><label>Título<input id="game-title" required maxlength="80"></label><div class="form-row"><label>Categoria<input id="game-category" required maxlength="40" placeholder="Ex.: Arcade"></label><label>Plataforma<select id="game-type"><option value="python_gui">Python / Pygame</option><option value="python_terminal">Terminal Python</option><option value="html_local">HTML local</option><option value="web">Online / HTTPS</option></select></label></div><label>Descrição<textarea id="game-description" required maxlength="600" rows="3"></textarea></label><label id="path-label">Arquivo do jogo<input id="game-path" placeholder="jogos/meu-jogo/main.py" maxlength="300"></label><label id="url-label" hidden>URL do jogo<input id="game-url" placeholder="https://…" maxlength="500"></label><label>Capa (arquivo local ou selecionada em APIs)<input id="game-cover" required placeholder="capas/minha-capa.png" maxlength="2000"></label><p class="footnote">PNG, JPG, WebP ou SVG em capas/. Cadastrar um script permite sua execução no computador; use apenas jogos confiáveis.</p><p class="form-error" id="edit-error" role="alert"></p><button class="primary wide" type="submit">Salvar jogo</button></form></dialog>
+  <dialog id="confirm-dialog"><form id="confirm-form"><div class="eyebrow">REMOVER DA BIBLIOTECA</div><h2>Excluir este cadastro?</h2><p id="confirm-description"></p><p class="notice">O histórico e o ranking desse jogo serão removidos. Os arquivos do jogo permanecem no computador.</p><div class="hero-actions"><button type="button" class="outline close-dialog">Cancelar</button><button type="submit" class="danger">Excluir cadastro</button></div><p id="confirm-error" class="form-error" role="alert"></p></form></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

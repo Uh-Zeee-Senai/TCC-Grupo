@@ -1,0 +1,56 @@
+{
+    "solo": [
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        }
+    ],
+    "coop": [
+        {
+            "name": "BRUNO & REIS",
+            "score": 16960,
+            "round": 5
+        },
+        {
+            "name": "QUEMUEL01 & SAMPAIO",
+            "score": 7990,
+            "round": 3
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        },
+        {
+            "name": "---",
+            "score": 0,
+            "round": 1
+        }
+    ]
+}
