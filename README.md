@@ -4,17 +4,9 @@ O MID Launcher transforma um computador em uma estação de jogos compartilhada.
 
 ## Executar no Windows
 
-Na pasta do projeto, abra **Iniciar-MID.cmd** ou execute `python HUB/main.py`. O launcher usa pywebview quando instalado. Também pode abrir como aplicativo do Edge ou Chrome pelo comando `python HUB/main.py --browser`. O modo navegador abre maximizado e o botão de tela cheia alterna o tamanho. No modo pywebview o launcher abre em tela cheia.
+Na pasta do projeto, dê dois cliques em **Iniciar-MID.cmd**. Na primeira abertura, ele cria `.venv`, instala automaticamente `HUB/requirements.txt` e abre o launcher. É necessário ter **Python 3.11 ou superior instalado** e acesso à internet na primeira instalação. Nas próximas aberturas, ele reutiliza o ambiente. Quando a lista de dependências muda, a instalação é atualizada. Se a instalação falhar, o atalho tenta novamente na próxima abertura.
 
-Para instalar em um ambiente novo, use Python 3.11 ou superior com Tk. Para o modo navegador, basta instalar pygame-ce para os dois arcades.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pygame-ce
-.\.venv\Scripts\python.exe HUB/main.py --browser
-```
-
-Para usar a janela nativa, execute `.\.venv\Scripts\python.exe -m pip install -r HUB/requirements.txt`. No Windows esse modo utiliza WebView2. A aplicação inicia seu próprio servidor em 127.0.0.1 com porta dinâmica. O Laragon pode permanecer fechado.
+O launcher usa pywebview e abre em tela cheia. Para abrir como aplicativo do Edge ou Chrome, execute `Iniciar-MID.cmd --browser`. O modo navegador abre maximizado e o botão de tela cheia alterna o tamanho. No Windows, pywebview usa WebView2. O aplicativo inicia seu próprio servidor em 127.0.0.1 com porta dinâmica; o Laragon pode permanecer fechado.
 
 ## Organização do projeto
 
