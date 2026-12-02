@@ -37,9 +37,9 @@ def main():
         resposta = sdk.save_result(dados, pontos) if pontos else sdk.save_progress(dados)
         pendente = not resposta['ok']
         if pendente:
-            print('Falha ao salvar no ORBIT.')
+            print('Falha ao salvar no MID Launcher.')
         elif final:
-            print(f'Resultado salvo no ORBIT · {pontos} pontos.')
+            print(f'Resultado salvo no MID Launcher · {pontos} pontos.')
 
     while True:
         menu = exibir_menu(estado)

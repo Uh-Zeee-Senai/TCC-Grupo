@@ -163,7 +163,7 @@ class HubAPI:
             try:
                 if game["tipo"] in {"python_gui", "python_terminal"}:
                     if game["tipo"] == "python_gui" and game["integration"] == "ready" and importlib.util.find_spec("pygame") is None:
-                        raise HubError("Instale pygame-ce no Python que abriu o ORBIT para jogar este arcade.")
+                        raise HubError("Instale pygame-ce no Python que abriu o MID Launcher para jogar este arcade.")
                     path = self._store.safe_path(game["caminho"], "jogos", {".py"})
                     env = os.environ.copy()
                     for key in list(env):
@@ -272,13 +272,13 @@ def run(database):
             window = host.open(url, api, launcher=True)
             threading.Thread(target=api._maintenance, daemon=True).start()
             if window.wait() != 0:
-                raise HubError('O navegador não conseguiu abrir a janela do ORBIT. Verifique a instalação do Edge ou Chrome.')
+                raise HubError('O navegador não conseguiu abrir a janela do MID Launcher. Verifique a instalação do Edge ou Chrome.')
         finally:
             api._close()
         return
-    window = webview.create_window("ORBIT · Game Hub", url=url, js_api=api,
+    window = webview.create_window("MID Launcher", url=url, js_api=api,
                                    width=1440, height=900, min_size=(600, 400), fullscreen=True,
-                                   background_color="#102d2c", text_select=True)
+                                   background_color="#0b1020", text_select=True)
     api._window = window
     window.events.closed += api._close
     webview.start(api._maintenance, private_mode=True)

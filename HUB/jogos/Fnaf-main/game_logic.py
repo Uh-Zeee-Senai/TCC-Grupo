@@ -35,7 +35,7 @@ def processar_comando(comando, estado, ranqueado=False):
     inventario = estado['inventario']
     if verbo in ('godmode', 'pular'):
         if ranqueado:
-            print('Os atalhos de desenvolvimento estão desativados nas partidas do ORBIT.')
+            print('Os atalhos de desenvolvimento estão desativados nas partidas do MID Launcher.')
         else:
             for chave in OBJETIVOS:
                 estado[chave] = True

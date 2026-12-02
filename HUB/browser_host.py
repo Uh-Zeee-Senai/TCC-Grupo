@@ -27,7 +27,7 @@ def find_browser():
     for name in ('chromium', 'chromium-browser', 'google-chrome', 'microsoft-edge'):
         if path := shutil.which(name):
             return path
-    raise HubError('Instale Microsoft Edge, Chrome ou as dependências desktop do ORBIT.')
+    raise HubError('Instale Microsoft Edge, Chrome ou as dependências desktop do MID Launcher.')
 
 
 class BrowserWindow:

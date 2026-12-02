@@ -1,10 +1,10 @@
-# ORBIT — Hub de Jogos do TCC
+# MID Launcher
 
-O ORBIT transforma um computador em uma estação de jogos compartilhada. A biblioteca fica aberta para exploração. Ao escolher **Jogar**, cada pessoa entra com o próprio nickname e senha. Fechar o jogo encerra aquela sessão e libera a estação para a próxima pessoa.
+O MID Launcher transforma um computador em uma estação de jogos compartilhada. A biblioteca fica aberta para exploração. Ao escolher **Jogar**, cada pessoa entra com o próprio nickname e senha. Fechar o jogo encerra aquela sessão e libera a estação para a próxima pessoa.
 
 ## Executar no Windows
 
-Na pasta do projeto, abra **Iniciar-ORBIT.cmd** ou execute `python HUB/main.py`. O launcher usa pywebview quando instalado. Também pode abrir como aplicativo do Edge ou Chrome pelo comando `python HUB/main.py --browser`. O modo navegador abre maximizado e o botão de tela cheia alterna o tamanho. No modo pywebview o launcher abre em tela cheia.
+Na pasta do projeto, abra **Iniciar-MID.cmd** ou execute `python HUB/main.py`. O launcher usa pywebview quando instalado. Também pode abrir como aplicativo do Edge ou Chrome pelo comando `python HUB/main.py --browser`. O modo navegador abre maximizado e o botão de tela cheia alterna o tamanho. No modo pywebview o launcher abre em tela cheia.
 
 Para instalar em um ambiente novo, use Python 3.11 ou superior com Tk. Para o modo navegador, basta instalar pygame-ce para os dois arcades.
 
@@ -16,9 +16,13 @@ python -m venv .venv
 
 Para usar a janela nativa, execute `.\.venv\Scripts\python.exe -m pip install -r HUB/requirements.txt`. No Windows esse modo utiliza WebView2. A aplicação inicia seu próprio servidor em 127.0.0.1 com porta dinâmica. O Laragon pode permanecer fechado.
 
+## Organização do projeto
+
+O código em uso fica em `HUB/`. Abra `Iniciar-MID.cmd` na raiz. O pacote completo para copiar a outro computador é `entrega/MID_Launcher.zip`. Os ZIPs anteriores ficam em `entrega/versoes-anteriores/`. O launcher mantém o diretório de dados das instalações anteriores.
+
 ## Primeiro acesso
 
-Ao iniciar, o ORBIT exibe o vídeo MID Launcher por cinco segundos enquanto carrega a biblioteca. O arquivo local é `HUB/media/abertura.mp4`, na versão QHD a 120 FPS. A imagem mantém a proporção da animação. Use **Ativar som** para ouvir a faixa original ou **Pular abertura** e **Esc** para entrar imediatamente. A abertura respeita a preferência de movimento reduzido e aparece uma vez por janela. Se o vídeo estiver indisponível, o salão continua acessível.
+Ao iniciar, o MID Launcher exibe o vídeo MID Launcher por cinco segundos enquanto carrega a biblioteca. O arquivo local é `HUB/media/abertura.mp4`, na versão QHD a 120 FPS. A imagem mantém a proporção da animação. Use **Ativar som** para ouvir a faixa original ou **Pular abertura** e **Esc** para entrar imediatamente. A abertura respeita a preferência de movimento reduzido e aparece uma vez por janela. Se o vídeo estiver indisponível, o salão continua acessível.
 
 1. Em **Administração**, configure a conta do responsável pela estação. A senha administrativa exige pelo menos dez caracteres. Faça a configuração antes de liberar o equipamento.
 2. Use **Criar conta** para cada jogador. O nickname tem entre 3 e 24 letras ASCII, números, hífen ou sublinhado. A senha de jogador aceita de 4 a 128 caracteres.
@@ -40,7 +44,7 @@ Ao iniciar, o ORBIT exibe o vídeo MID Launcher por cinco segundos enquanto carr
 
 **Fnaf Terminal.** Use o menu numerado ou escreva comandos como `analisar`, `pegar guitarra`, `usar guitarra`, `ir norte` e `sair`. Cada animatrônico acalmado vale 100 pontos. O encontro secreto vale 250 e finalizar o turno no escritório vale 500. A guitarra, a moeda, a caixa de música e a pista de 1985 permitem descobrir os dois finais. Atalhos de desenvolvimento ficam desativados em uma partida vinculada a um nickname.
 
-**Arcades.** As teclas 1 e 2 selecionam solo ou cooperativo. P pausa a partida e F11 alterna tela cheia. Ao pausar ou fechar normalmente, o jogo envia os pontos alcançados. A retomada usa os pontos do início da fase e evita somar novamente o mesmo trecho. O fim de jogo limpa o checkpoint daquele modo e preserva o recorde. Um encerramento forçado recupera o último checkpoint confirmado. Fora do ORBIT, os jogos Python ainda funcionam com seus mecanismos locais.
+**Arcades.** As teclas 1 e 2 selecionam solo ou cooperativo. P pausa a partida e F11 alterna tela cheia. Ao pausar ou fechar normalmente, o jogo envia os pontos alcançados. A retomada usa os pontos do início da fase e evita somar novamente o mesmo trecho. O fim de jogo limpa o checkpoint daquele modo e preserva o recorde. Um encerramento forçado recupera o último checkpoint confirmado. Fora do MID Launcher, os jogos Python ainda funcionam com seus mecanismos locais.
 
 ## Catálogo, áudio e serviços
 
@@ -70,7 +74,7 @@ O assistente recebe a pergunta e os metadados públicos do catálogo. Não possu
 
 ## Dados, segurança e integração
 
-O banco e os logs ficam em `%LOCALAPPDATA%\OrbitGameHub` no Windows. Uma instalação antiga em `HUB/data/hub.sqlite3` é copiada com o mecanismo de backup do SQLite na primeira abertura do novo diretório. A cópia original permanece no lugar. Para backup, feche o ORBIT e copie a pasta de dados. A variável `ORBIT_DATA_DIR` seleciona uma pasta alternativa, inclusive para testes. Uma trava impede duas instâncias usando o mesmo banco. O catálogo da raiz serve como complemento legado apenas na importação inicial.
+O banco e os logs ficam em `%LOCALAPPDATA%\OrbitGameHub` no Windows. Uma instalação antiga em `HUB/data/hub.sqlite3` é copiada com o mecanismo de backup do SQLite na primeira abertura do novo diretório. A cópia original permanece no lugar. Para backup, feche o MID Launcher e copie a pasta de dados. A variável `ORBIT_DATA_DIR` seleciona uma pasta alternativa, inclusive para testes. Uma trava impede duas instâncias usando o mesmo banco. O catálogo da raiz serve como complemento legado apenas na importação inicial.
 
 As consultas com entradas do usuário usam parâmetros SQL. Senhas usam PBKDF2-HMAC-SHA256 com salt individual e 600 mil iterações. O backend verifica privilégios administrativos, limita tentativas de login e invalida a sessão de jogo ao encerrar. A ponte de cada jogo HTML local só permite operações daquela partida. No modo Chromium, cada janela possui um perfil temporário e uma credencial própria, com verificação de origem, Host, método, tipo de conteúdo e tamanho das mensagens. Jogos externos abrem sem credencial do hub.
 

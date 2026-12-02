@@ -27,7 +27,7 @@ def private_database(base):
                 import fcntl
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
-            raise HubError('O ORBIT já está aberto com este banco de dados.') from None
+            raise HubError('O MID Launcher já está aberto com este banco de dados.') from None
         legacy = base / 'data' / 'hub.sqlite3'
         if legacy.is_file() and not database.exists():
             with tempfile.NamedTemporaryFile(dir=folder, delete=False) as temp:

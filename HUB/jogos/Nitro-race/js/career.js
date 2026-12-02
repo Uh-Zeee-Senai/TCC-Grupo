@@ -50,7 +50,7 @@ export class RaceCareer {
     const previous = await this.load();
     if (!this.pending) this.pending = updateCareer(previous, result);
     const reply = await this.bridge.save_result(this.pending, result.score, 'solo');
-    if (!reply.ok) throw Error('O ORBIT não confirmou a gravação.');
+    if (!reply.ok) throw Error('O MID Launcher não confirmou a gravação.');
     this.profile = this.pending;
     this.pending = null;
   }

@@ -52,7 +52,7 @@ class ArcadeProfile:
         best = self.records.get(mode)
         result = (self.sdk.save_result(self.data, best[0]['score'], mode) if best
                   else self.sdk.save_progress(self.data))
-        self.message = '' if result['ok'] else 'Falha ao salvar no ORBIT. Confira a conexão com o launcher.'
+        self.message = '' if result['ok'] else 'Falha ao salvar no MID Launcher. Confira a conexão com o launcher.'
 
 
 def window_presets(pygame, logical_size):

@@ -48,7 +48,7 @@ export function showFinish(result, trackName) {
   async function save() {
     replay.disabled = true;
     retry.hidden = true;
-    status.textContent = 'Salvando no ORBIT…';
+    status.textContent = 'Salvando no MID Launcher…';
     try {
       if (!career) await connect();
       if (!career) throw Error('A conexão com o launcher está indisponível.');
